@@ -218,6 +218,7 @@ chore(ci): smoke-test list and search on Node 22
 - [ ] Note is placed in the correct category folder
 - [ ] Code blocks have language identifiers
 - [ ] CLI still runs without errors (`bun library/cli.js list`)
+- [ ] `bun run lint` passes (Biome, lint only, run through `bunx`; no install, no lockfile)
 - [ ] Commit message follows Conventional Commits
 - [ ] `README.md` updated if CLI commands or project structure changed
 - [ ] `CHANGELOG.md` updated under `Unreleased` for user-visible changes
