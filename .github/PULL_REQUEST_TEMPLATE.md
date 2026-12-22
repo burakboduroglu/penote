@@ -22,8 +22,7 @@ Keep the change focused, and read CONTRIBUTING.md first.
 
 - [ ] `bun library/cli.js list` and `bun library/cli.js search <keyword>` still work
 - [ ] New or edited notes follow `AGENTS.md` (Turkish prose, language-tagged fences, naming)
-- [ ] `CHANGELOG.md` has an entry under `Unreleased`, unless nothing user-visible changed
-- [ ] Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, …)
+- [ ] Commit messages and PR title follow Conventional Commits (`feat:`, `fix:`, `docs:`, …); they become the changelog entries
 - [ ] No new runtime dependency for the CLI, or the new one is justified below
 - [ ] Web UI remains a single file, or the PR explicitly changes that architecture
 

@@ -219,6 +219,6 @@ chore(ci): smoke-test list and search on Node 22
 - [ ] Code blocks have language identifiers
 - [ ] CLI still runs without errors (`bun library/cli.js list`)
 - [ ] `bun run lint` passes (Biome, lint only, run through `bunx`; no install, no lockfile)
-- [ ] Commit message follows Conventional Commits
+- [ ] Commit message and PR title follow Conventional Commits (release-please turns them into the changelog)
 - [ ] `README.md` updated if CLI commands or project structure changed
-- [ ] `CHANGELOG.md` updated under `Unreleased` for user-visible changes
+- [ ] `CHANGELOG.md` and the version left untouched; release-please writes both
