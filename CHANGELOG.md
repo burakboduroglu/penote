@@ -4,6 +4,13 @@ All notable changes to penote are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0](https://github.com/burakboduroglu/penote/compare/v3.0.1...v3.1.0) (2026-12-22)
+
+
+### Features
+
+* **docs:** redraw the logo as a pen nib in the shared icon family ([#10](https://github.com/burakboduroglu/penote/issues/10)) ([c46dc82](https://github.com/burakboduroglu/penote/commit/c46dc82d7ea42b79c1f5dccdb6f94a93b3044088))
+
 ## [3.0.1] - 2026-09-02
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "@burakboduroglu/penote",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Agentic learning docs — programming notes with a zero-dependency CLI and Web UI.",
   "main": "library/cli.js",
   "bin": {
