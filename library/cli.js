@@ -17,10 +17,10 @@
  */
 "use strict";
 
-const path     = require("path");
-const fs       = require("fs");
-const { spawn, spawnSync, execSync } = require("child_process");
-const readline = require("readline");
+const path     = require("node:path");
+const fs       = require("node:fs");
+const { spawn, spawnSync, execSync } = require("node:child_process");
+const readline = require("node:readline");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ANSI renk yardımcıları
@@ -360,7 +360,7 @@ function cmdList(flags) {
   const sections = [...new Set(results.map(n => n.cat))];
   sections.forEach(cat => {
     printSectionHeader(CAT_LABEL[cat].trim());
-    results.filter(n => n.cat === cat).forEach(n => printNote(n));
+    results.filter(n => n.cat === cat).forEach(n => { printNote(n); });
   });
 
   console.log();
@@ -387,8 +387,8 @@ function cmdOpenId(idArg) {
 // ─────────────────────────────────────────────────────────────────────────────
 // HTTP server (open --editor ve open --browser için ortak)
 // ─────────────────────────────────────────────────────────────────────────────
-const http = require("http");
-const url  = require("url");
+const http = require("node:http");
+const url  = require("node:url");
 
 /** Dosya uzantısına göre Content-Type döner */
 function mimeType(filePath) {
@@ -539,7 +539,7 @@ function mdToHtml(md) {
   let inOl     = false;
 
   for (let i = 0; i < lines.length; i++) {
-    let line = lines[i];
+    const line = lines[i];
 
     // Placeholder — dokunma
     if (/^\x00CODE\d+\x00$/.test(line.trim())) {
@@ -568,7 +568,7 @@ function mdToHtml(md) {
     }
 
     // Sırasız liste
-    const ulMatch = line.match(/^[\*\-]\s+(.+)$/);
+    const ulMatch = line.match(/^[*-]\s+(.+)$/);
     if (ulMatch) {
       if (inOl) { out.push("</ol>"); inOl = false; }
       if (!inUl) { out.push("<ul>"); inUl = true; }
@@ -613,7 +613,7 @@ function mdToHtml(md) {
 
   // ── 3. Placeholder'ları geri koy ──────────────────────────────────────────
   let html = out.join("\n");
-  html = html.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[parseInt(i)]);
+  html = html.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[parseInt(i, 10)]);
 
   return html;
 }
@@ -873,9 +873,6 @@ function cmdTUI() {
 
       if (selected) {
         // Seçili satır — vurgulu kutu
-        const label = ` ${icon}  ${cat.label.padEnd(12)}`;
-        const meta  = `${count} not  ·  ${cat.desc}`;
-        const line  = `  ▶  ${label}  ${meta}`;
         process.stdout.write(
           "\x1b[7m" + cb(col, `  ▶  ${icon}  `) +
           cb("white", cat.label.padEnd(12)) +
@@ -1009,10 +1006,10 @@ function cmdTUI() {
     previewLines = renderMarkdownPreview(activeNote);
     previewScroll = 0;
     screen = "preview";
-    drawPreview(true);
+    drawPreview();
   }
 
-  function drawPreview(clear = false) {
+  function drawPreview() {
     hideCursor();
     disableWrap();
     // Full clear her zaman — kısa satır → uzun satır geçişinde leftover olmaz
@@ -1182,7 +1179,7 @@ function cmdTUI() {
     if (screen === "lang")         drawLang();
     else if (screen === "notes")   drawNotes();
     else if (screen === "detail")  drawDetail();
-    else if (screen === "preview") drawPreview(true);
+    else if (screen === "preview") drawPreview();
   });
 
   // SIGINT (dış kaynaklı Ctrl+C) — cleanup garanti

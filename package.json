@@ -23,7 +23,8 @@
   ],
   "scripts": {
     "start": "bun library/cli.js",
-    "dev": "bun library/cli.js open --editor"
+    "dev": "bun library/cli.js open --editor",
+    "lint": "bunx @biomejs/biome@2.6.11 lint"
   },
   "publishConfig": {
     "access": "public"
