@@ -88,11 +88,17 @@ Branch from `main`, keep the change focused, and fill in the template. Say what
 changed, why, and how you verified it.
 
 - Update `README.md` when CLI flags, TUI keys, or project layout change.
-- Add a `CHANGELOG.md` entry under `Unreleased` for anything a user would notice.
+- Do not edit `CHANGELOG.md` or the version by hand; release-please writes both
+  from the commit messages (see Releasing).
 - Keep the CLI zero-dependency and the Web UI a single file unless the change
   is explicitly about that architecture.
 
 Do not commit secrets, tokens, or machine-specific paths.
+
+## Releasing
+
+release-please keeps a release pull request open against `main`. Merging it
+creates the tag and the GitHub release, then publishes the package to npm.
 
 ## Reporting
 
