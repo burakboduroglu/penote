@@ -166,8 +166,11 @@ rsvg-convert -w 1000 -h 620 assets/demo.svg  -o assets/demo.png
   it is uploaded by hand under **Settings > General > Social preview**.
 - Terminal text inside `demo.svg` and `social-preview.svg` must match what
   `library/cli.js` actually prints — re-run the command before changing a line.
-- Keep the indigo palette and the rounded-tile mark consistent across all three
-  files and the Web UI favicon in `library/index.html`.
+- The mark is a fountain-pen nib writing an indigo underline on a near-black plate
+  (`#0B1026`, ink `#EEF0FF`, accent `#818CF8`), the family language of portkill
+  and macshelf. `penote-logo.svg` is square; the social card, the Web UI logo and
+  the favicon in `library/index.html` use the same shapes on a rounded plate.
+  Keep all of them in sync.
 - SVG comments must not contain `--` (it is an XML parse error); write CLI flags
   in prose instead.
 
