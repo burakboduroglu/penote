@@ -177,3 +177,7 @@ Bugs, note fixes, and small CLI/Web improvements are welcome. Read [CONTRIBUTING
 ## License
 
 [MIT](LICENSE) © Burak Boduroğlu
+
+<div align="center">
+<sub>Built by <a href="https://github.com/burakboduroglu">Burak Boduroğlu</a></sub>
+</div>
