@@ -1,7 +1,22 @@
 name: Node.js Package
 
 on:
+  # Called by release-please.yml: a release made with GITHUB_TOKEN does not
+  # fire the "release" event below, which only covers manual releases.
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      NPM_TOKEN:
+        required: true
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (empty for the selected ref)
+        required: false
+        type: string
   release:
     types: [published]
 
@@ -13,31 +28,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: oven-sh/setup-bun@v2
       - run: node library/cli.js list
       - run: node library/cli.js search hibernate
-      - run: npm pack --dry-run
+      - run: bun pm pack --dry-run
 
   publish-npm:
     needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org/
+          ref: ${{ inputs.tag }}
+      - uses: oven-sh/setup-bun@v2
       - name: Publish to npm
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          NAME="$(node -p "require('./package.json').name")"
-          VERSION="$(node -p "require('./package.json').version")"
-          if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
+          NAME="$(bun -p "require('./package.json').name")"
+          VERSION="$(bun -p "require('./package.json').version")"
+          if bun info "${NAME}@${VERSION}" version >/dev/null 2>&1; then
             echo "${NAME}@${VERSION} is already on the registry; skipping publish."
             exit 0
           fi
-          npm publish --access public
+          bun publish --access public
