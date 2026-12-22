@@ -17,7 +17,9 @@ The GitHub repository, the npm scope and the CLI binary are all **penote**.
 - **No build step for the notes tooling.** Node.js 18+ is the only runtime
   requirement for the published CLI and Web UI.
 - **Use `bun` for every local command** (`bun library/cli.js …`, `bun run dev`).
-  Never write `npm`, `pnpm`, or `yarn` in docs or scripts. The published binary
+  Never write `npm`, `pnpm`, or `yarn` in docs or scripts. The one exception is
+  `npm publish` in `.github/workflows/release-please.yml`: npm trusted publishing
+  (OIDC, no token) works only with the npm CLI. The published binary
   still targets Node.js built-ins, so do not introduce bun-only APIs.
 - **Content is king.** The value of this repo is in the `.md` notes, not the
   tooling.

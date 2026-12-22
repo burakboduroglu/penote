@@ -100,6 +100,11 @@ Do not commit secrets, tokens, or machine-specific paths.
 release-please keeps a release pull request open against `main`. Merging it
 creates the tag and the GitHub release, then publishes the package to npm.
 
+Publishing uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers/):
+no token is stored; npm trusts `.github/workflows/release-please.yml` over OIDC
+and records provenance. If a publish fails, run the `Release Please` workflow
+manually with the tag; a manual run only publishes.
+
 ## Reporting
 
 - **Bugs and ideas:** [the issue tracker](https://github.com/burakboduroglu/penote/issues)

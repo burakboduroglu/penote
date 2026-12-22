@@ -1,8 +1,18 @@
 name: Release Please
 
+# One file on purpose: npm trusted publishing is registered for this workflow
+# file name, so the publish jobs have to live here rather than in a called
+# workflow. A manual run publishes an existing tag again (for example after a
+# failed publish) and skips release-please.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,6 +25,7 @@ concurrency:
 
 jobs:
   release-please:
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -23,15 +34,50 @@ jobs:
       - uses: googleapis/release-please-action@v5
         id: release
 
-  # A release made with GITHUB_TOKEN does not trigger other workflows, so the
-  # build and publish workflow is called from here.
-  publish:
+  verify:
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    if: ${{ always() && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-    uses: ./.github/workflows/npm-publish.yml
-    with:
-      tag: ${{ needs.release-please.outputs.tag_name }}
-    secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: node library/cli.js list
+      - run: node library/cli.js search hibernate
+      - run: bun pm pack --dry-run
+
+  publish-npm:
+    needs: [release-please, verify]
+    if: ${{ always() && needs.verify.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # OIDC identity for trusted publishing and provenance.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+      # Trusted publishing needs npm 11.5.1 or later, which Node 24 ships.
+      # This is the one place npm is used instead of bun: `bun publish` cannot
+      # authenticate through OIDC.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish to npm
+        run: |
+          set -euo pipefail
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} is already on the registry; skipping publish."
+            exit 0
+          fi
+          npm publish --access public
